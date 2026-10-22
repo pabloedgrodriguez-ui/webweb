@@ -116,9 +116,9 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenDemo, activeView, onSelectView })
             
             <button 
               onClick={onOpenDemo}
-              className="bg-arista-dark text-white font-bold py-2.5 px-5 rounded-lg transition-all text-[10px] uppercase tracking-widest hover:bg-arista cursor-pointer"
+              className="bg-arista-dark text-white font-bold py-2.5 px-5 rounded-lg transition-all text-[10px] uppercase tracking-widest hover:bg-arista cursor-pointer shadow-sm"
             >
-              Solicitar Demo
+              Primer Mes 50% OFF
             </button>
           </div>
 
@@ -178,7 +178,7 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenDemo, activeView, onSelectView })
               onClick={onOpenDemo}
               className="bg-arista text-white font-bold py-3.5 rounded-lg text-xs uppercase tracking-widest shadow-lg shadow-arista/20 mt-2"
             >
-              PROBAR DEMO SOFTWARE
+              OBTENER 50% OFF (1° MES)
             </button>
           </div>
         </div>

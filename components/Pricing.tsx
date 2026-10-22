@@ -19,43 +19,50 @@ const Pricing: React.FC<PricingProps> = ({ onOpenDemo }) => {
           </p>
         </div>
 
-        {/* Banner de Prueba de 7 Días Gratis */}
+        {/* Banner de Promoción 50% OFF Primer Mes */}
         <div className="mb-16 bg-gradient-to-r from-emerald-500/10 via-emerald-500/5 to-transparent border border-emerald-500/20 rounded-3xl p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-8 max-w-5xl mx-auto shadow-sm">
           <div className="space-y-3 text-center md:text-left">
             <span className="bg-emerald-500 text-white text-[9px] font-black px-3 py-1 rounded-full uppercase tracking-wider">
-              PRUEBA SIN CARGO
+              PROMO LANZAMIENTO - 50% OFF
             </span>
             <h3 className="text-2xl sm:text-3xl font-black text-arista-dark tracking-tight">
-              ¡Probá Arista Gratis por 7 Días!
+              ¡Primer Mes al 50% de Descuento!
             </h3>
             <p className="text-slate-500 text-sm sm:text-base font-medium leading-relaxed max-w-2xl">
-              Acceso completo y 100% funcional a todas las herramientas: optimización de cortes de perfiles de 6m, presupuestador técnico, y generador de PDF. Sin compromisos ni pagos inmediatos.
+              Acceso completo y 100% funcional a todas las herramientas: optimización de cortes de perfiles de 6m, presupuestador técnico, fórmulas de descuento y generador de PDF profesional. Empezá por solo <strong>$18 USD</strong> tus primeros 30 días.
             </p>
           </div>
           <button
             onClick={onOpenDemo}
             className="shrink-0 bg-emerald-500 hover:bg-emerald-600 text-white font-black px-8 py-5 rounded-2xl text-xs uppercase tracking-widest transition-all shadow-lg shadow-emerald-500/20 hover:scale-105 active:scale-95"
           >
-            Comenzar Prueba Gratis
+            Obtener Primer Mes al 50% OFF
           </button>
         </div>
 
         <div className="grid md:grid-cols-3 gap-8">
-          {/* Mensual */}
-          <div className="bg-white p-8 rounded-2xl border border-slate-100 shadow-sm flex flex-col">
-            <h3 className="text-lg font-bold text-arista-dark mb-2">Mensual</h3>
-            <div className="flex items-baseline gap-1 mb-6">
-              <span className="text-4xl font-black text-arista-dark">$36</span>
-              <span className="text-slate-400 text-sm font-bold uppercase tracking-widest">USD / MES</span>
+          {/* Mensual con 50% OFF */}
+          <div className="bg-white p-8 rounded-2xl border-2 border-emerald-500/40 shadow-sm flex flex-col relative">
+            <div className="absolute -top-3.5 right-6 bg-emerald-500 text-white text-[9px] font-black px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">
+              50% OFF 1° Mes
             </div>
+            <h3 className="text-lg font-bold text-arista-dark mb-2">Mensual</h3>
+            <div className="flex items-baseline gap-2 mb-1">
+              <span className="text-4xl font-black text-arista-dark">$18</span>
+              <span className="text-slate-400 text-xs font-bold line-through">$36 USD</span>
+              <span className="text-slate-400 text-xs font-bold uppercase tracking-wider">/ 1° MES</span>
+            </div>
+            <p className="text-[11px] text-emerald-600 font-bold mb-4">
+              Luego $36 USD/mes · Sin contratos ni ataduras
+            </p>
             <p className="text-slate-500 text-sm mb-8 flex-1">
-              Ideal para talleres que están empezando a digitalizarse.
+              Ideal para talleres que quieren digitalizarse con una inversión mínima inicial.
             </p>
             <button 
               onClick={onOpenDemo}
-              className="w-full py-3 px-6 rounded-lg border-2 border-slate-100 text-arista-dark font-bold text-sm uppercase tracking-widest hover:bg-slate-50 transition-colors"
+              className="w-full py-3 px-6 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm uppercase tracking-widest transition-colors shadow-md shadow-emerald-600/10"
             >
-              Elegir Mensual
+              Elegir Mensual (50% OFF)
             </button>
           </div>
 

@@ -23,7 +23,7 @@ const DemoModal: React.FC<DemoModalProps> = ({ isOpen, onClose }) => {
     company: '',
     whatsapp: '',
     email: '',
-    interest: 'Demo 7 Días',
+    interest: 'Primer Mes 50% OFF',
   });
 
   if (!isOpen) return null;
@@ -124,9 +124,9 @@ const DemoModal: React.FC<DemoModalProps> = ({ isOpen, onClose }) => {
                 <div>
                   <p className="font-bold text-slate-800 mb-1">2. Modelo de Suscripción y Pagos</p>
                   <ul className="list-disc ml-4 space-y-1">
-                    <li><span className="font-bold">Prueba Gratis:</span> Se otorga un período de prueba gratuito de 7 días, con acceso al 100% de las funciones del programa (100% funcional) sin cargo alguno.</li>
-                    <li><span className="font-bold">Costo posterior:</span> Finalizado el período de prueba, el acceso al servicio tiene un valor mensual de $36 USD.</li>
-                    <li><span className="font-bold">Activación:</span> Las cuentas (tanto de prueba como pagas) se activan manualmente tras la confirmación del alta vía WhatsApp.</li>
+                    <li><span className="font-bold">Promoción Primer Mes:</span> Se otorga un 50% de descuento en el primer mes de suscripción ($18 USD en lugar de $36 USD), con acceso al 100% de las funciones del programa (100% funcional) desde el primer día.</li>
+                    <li><span className="font-bold">Costo posterior:</span> A partir del segundo mes, el acceso al servicio tiene su valor regular mensual de $36 USD.</li>
+                    <li><span className="font-bold">Activación:</span> Las cuentas se activan manualmente tras la confirmación del alta vía WhatsApp.</li>
                     <li><span className="font-bold">Dispositivos:</span> El uso de la cuenta está limitado a un máximo de dos (2) dispositivos simultáneos por usuario.</li>
                   </ul>
                 </div>
@@ -199,7 +199,7 @@ const DemoModal: React.FC<DemoModalProps> = ({ isOpen, onClose }) => {
               <div className="space-y-4">
                 <label className="text-[10px] font-black text-arista uppercase tracking-widest ml-1">Producto de Interés</label>
                 <div className="grid grid-cols-2 gap-3">
-                  {(['Demo 7 Días', 'Pago Mensual', 'Pago Anual', 'ARISTASTUDIO ALUM (Premium)'] as const).map((opt) => (
+                  {(['Primer Mes 50% OFF', 'Pago Mensual', 'Pago Anual', 'ARISTASTUDIO ALUM (Premium)'] as const).map((opt) => (
                     <button
                       key={opt}
                       type="button"
@@ -210,7 +210,7 @@ const DemoModal: React.FC<DemoModalProps> = ({ isOpen, onClose }) => {
                           : 'border-slate-100 text-slate-400 hover:border-slate-200'
                       }`}
                     >
-                      {opt === 'Demo 7 Días' ? 'Prueba Gratis 7 Días (100% Funcional)' : opt}
+                      {opt === 'Primer Mes 50% OFF' ? 'Primer Mes al 50% OFF ($18 USD)' : opt}
                     </button>
                   ))}
                 </div>
