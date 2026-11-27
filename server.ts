@@ -43,8 +43,9 @@ async function startServer() {
     try {
       const { name, company, whatsapp, email, interest } = req.body;
 
-      if (!name || !email || !interest) {
-        return res.status(400).json({ error: "Faltan campos (nombre, email e interés son obligatorios)" });
+      const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+      if (!name || !email || !interest || !emailRegex.test(String(email).trim())) {
+        return res.status(400).json({ error: "Por favor ingresa un correo electrónico válido y completa los campos obligatorios." });
       }
 
       const apiKey = process.env.RESEND_API_KEY;

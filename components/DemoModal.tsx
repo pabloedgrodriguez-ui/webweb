@@ -39,10 +39,10 @@ const DemoModal: React.FC<DemoModalProps> = ({ isOpen, onClose }) => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    // Basic frontend email validation
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(formData.email)) {
-      setError('Por favor ingresa un email válido.');
+    // Strict frontend email validation
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    if (!formData.email || !emailRegex.test(formData.email.trim())) {
+      setError('Por favor ingresa un correo electrónico válido (ej. correo@dominio.com) para continuar.');
       return;
     }
 
@@ -126,6 +126,7 @@ const DemoModal: React.FC<DemoModalProps> = ({ isOpen, onClose }) => {
                   <ul className="list-disc ml-4 space-y-1">
                     <li><span className="font-bold">Promoción Primer Mes:</span> Se otorga un 50% de descuento en el primer mes de suscripción ($18 USD en lugar de $36 USD), con acceso al 100% de las funciones del programa (100% funcional) desde el primer día.</li>
                     <li><span className="font-bold">Costo posterior:</span> A partir del segundo mes, el acceso al servicio tiene su valor regular mensual de $36 USD.</li>
+                    <li><span className="font-bold">Política de Pagos y Demoras:</span> Ante demoras de pago, se aplicará el valor total de la suscripción. Tendrá una tolerancia de 3 días y se bloqueará el acceso automáticamente.</li>
                     <li><span className="font-bold">Activación:</span> Las cuentas se activan manualmente tras la confirmación del alta vía WhatsApp.</li>
                     <li><span className="font-bold">Dispositivos:</span> El uso de la cuenta está limitado a un máximo de dos (2) dispositivos simultáneos por usuario.</li>
                   </ul>
@@ -214,6 +215,10 @@ const DemoModal: React.FC<DemoModalProps> = ({ isOpen, onClose }) => {
                     </button>
                   ))}
                 </div>
+              </div>
+
+              <div className="p-4 bg-amber-50 border border-amber-200/60 rounded-2xl text-[11px] text-amber-900 font-medium leading-relaxed">
+                ⚠️ <strong className="font-bold">Política de pagos:</strong> Ante demoras de pago, se aplicará el valor total de la suscripción. Tendrá una tolerancia de 3 días y se bloqueará el acceso.
               </div>
 
               {error && (
