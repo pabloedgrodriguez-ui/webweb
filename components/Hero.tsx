@@ -85,7 +85,7 @@ const Hero: React.FC<HeroProps> = ({ onOpenDemo }) => {
         <div className="relative w-full max-w-6xl mx-auto mt-12 bg-slate-50 rounded-2xl p-4 min-h-[400px] flex items-center justify-center shadow-2xl border border-slate-100 overflow-hidden">
           <img 
             src="https://i.imgur.com/GySDOn0.png" 
-            alt="Interfaz AristaStudio" 
+            alt="Software Arista Studio para empresas de aberturas de aluminio en Mendoza, San Juan y San Luis" 
             className="w-full h-auto rounded-xl shadow-lg block"
             referrerPolicy="no-referrer"
           />

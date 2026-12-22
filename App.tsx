@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Problem from './components/Problem';
@@ -15,7 +15,54 @@ import AristaDigitalPage from './components/AristaDigitalPage';
 
 const App: React.FC = () => {
   const [isDemoOpen, setIsDemoOpen] = useState(false);
-  const [activeView, setActiveView] = useState<'software' | 'digital'>('software');
+  const [activeView, setActiveView] = useState<'software' | 'digital'>(() => {
+    if (typeof window !== 'undefined' && window.location.pathname.includes('arista-digital')) {
+      return 'digital';
+    }
+    return 'software';
+  });
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setActiveView(window.location.pathname.includes('arista-digital') ? 'digital' : 'software');
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  useEffect(() => {
+    const isDigital = activeView === 'digital';
+    document.title = isDigital
+      ? 'Arista Digital | Diseño Web y Marketing para Aberturas de Aluminio'
+      : 'Software para Aberturas de Aluminio | Arista Studio';
+
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute(
+        'content',
+        isDigital
+          ? 'Diseño de páginas web, catálogo online, redes sociales y publicidad en Google y Meta Ads para empresas de aberturas de aluminio en Mendoza, San Juan y San Luis.'
+          : 'Calculá presupuestos, descuentos y cortes de perfiles (Módena, A30, RPT) para tu empresa de aberturas de aluminio en Mendoza, San Juan y San Luis. 1° mes 50% OFF.'
+      );
+    }
+
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) {
+      canonical.setAttribute(
+        'href',
+        isDigital ? 'https://www.aristastudio.com.ar/arista-digital' : 'https://www.aristastudio.com.ar/'
+      );
+    }
+  }, [activeView]);
+
+  const navigateTo = (view: 'software' | 'digital') => {
+    setActiveView(view);
+    const targetPath = view === 'digital' ? '/arista-digital' : '/';
+    if (window.location.pathname !== targetPath) {
+      window.history.pushState({}, '', targetPath);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const openDemo = () => setIsDemoOpen(true);
   const closeDemo = () => setIsDemoOpen(false);
@@ -26,10 +73,7 @@ const App: React.FC = () => {
       <Navbar 
         onOpenDemo={openDemo} 
         activeView={activeView} 
-        onSelectView={(view) => {
-          setActiveView(view);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }} 
+        onSelectView={navigateTo} 
       />
       
       <main>
@@ -39,19 +83,13 @@ const App: React.FC = () => {
             <Problem />
             <Features />
             <AlumSection onOpenDemo={openDemo} />
-            <DigitalFlyerBanner onNavigateToDigital={() => {
-              setActiveView('digital');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }} />
+            <DigitalFlyerBanner onNavigateToDigital={() => navigateTo('digital')} />
             <Pricing onOpenDemo={openDemo} />
             <FAQ />
           </>
         ) : (
           <AristaDigitalPage 
-            onBackToSoftware={() => {
-              setActiveView('software');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
+            onBackToSoftware={() => navigateTo('software')}
             onOpenDemo={openDemo}
           />
         )}
@@ -68,18 +106,18 @@ const App: React.FC = () => {
             
             <div className="flex flex-wrap justify-center gap-8">
               <button 
-                onClick={() => { setActiveView('software'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                onClick={() => navigateTo('software')}
                 className="text-[11px] font-bold text-white/60 hover:text-arista uppercase tracking-[0.2em] transition-colors cursor-pointer"
               >
                 Software ALUM
               </button>
               <button 
-                onClick={() => { setActiveView('digital'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                onClick={() => navigateTo('digital')}
                 className="text-[11px] font-bold text-arista hover:text-white uppercase tracking-[0.2em] transition-colors cursor-pointer"
               >
                 Arista Digital (Web & Redes)
               </button>
-              <a href="#precios" onClick={() => setActiveView('software')} className="text-[11px] font-bold text-white/60 hover:text-arista uppercase tracking-[0.2em] transition-colors">Precios</a>
+              <a href="#precios" onClick={() => navigateTo('software')} className="text-[11px] font-bold text-white/60 hover:text-arista uppercase tracking-[0.2em] transition-colors">Precios</a>
               <button onClick={openDemo} className="text-[11px] font-bold text-white/60 hover:text-arista uppercase tracking-[0.2em] transition-colors cursor-pointer">Contacto</button>
             </div>
           </div>
