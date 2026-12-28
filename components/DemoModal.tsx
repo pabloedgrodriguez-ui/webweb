@@ -106,7 +106,7 @@ const DemoModal: React.FC<DemoModalProps> = ({ isOpen, onClose }) => {
               </h3>
               <p className="text-slate-400 text-[10px] font-bold uppercase tracking-[0.3em]">Arista Studio Professional</p>
             </div>
-            <button onClick={onClose} className="p-2 hover:bg-slate-50 rounded-full transition-colors">
+            <button onClick={onClose} className="p-2 hover:bg-slate-50 rounded-full transition-colors" aria-label="Cerrar ventana">
               <X className="w-6 h-6 text-slate-300" />
             </button>
           </div>

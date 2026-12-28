@@ -24,17 +24,17 @@ const Hero: React.FC<HeroProps> = ({ onOpenDemo }) => {
             <span className="bg-emerald-50 text-emerald-600 border border-emerald-100 text-[10px] font-black tracking-widest px-4 py-2 rounded-full uppercase mb-2 inline-block shadow-sm">
               🔥 PRIMER MES AL 50% OFF - 100% FUNCIONAL
             </span>
-            <span className="text-[11px] font-bold tracking-[0.4em] text-arista uppercase">Software de Ingeniería</span>
+            <span className="text-[11px] font-bold tracking-[0.4em] text-arista uppercase">Arista Studio</span>
           </motion.div>
 
           <motion.h1 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="text-4xl sm:text-6xl md:text-8xl tracking-tighter leading-none mb-8"
+            className="text-4xl sm:text-5xl md:text-7xl tracking-tighter leading-[1.05] mb-8 max-w-4xl"
           >
-            <span className="text-arista-dark font-extrabold">ARISTA</span>
-            <span className="text-arista font-light">ESTUDIO</span>
+            <span className="text-arista-dark font-extrabold">Software para </span>
+            <span className="text-arista font-light">carpintería de aluminio</span>
           </motion.h1>
 
           <motion.p 
@@ -87,6 +87,8 @@ const Hero: React.FC<HeroProps> = ({ onOpenDemo }) => {
             src="https://i.imgur.com/GySDOn0.png" 
             alt="Software Arista Studio para empresas de aberturas de aluminio en Mendoza, San Juan y San Luis" 
             className="w-full h-auto rounded-xl shadow-lg block"
+            fetchPriority="high"
+            decoding="async"
             referrerPolicy="no-referrer"
           />
         </div>

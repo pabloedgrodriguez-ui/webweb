@@ -32,27 +32,31 @@ const App: React.FC = () => {
 
   useEffect(() => {
     const isDigital = activeView === 'digital';
-    document.title = isDigital
+    const pageTitle = isDigital
       ? 'Arista Digital | Diseño Web y Marketing para Aberturas de Aluminio'
-      : 'Software para Aberturas de Aluminio | Arista Studio';
+      : 'Software para carpintería de aluminio | Arista Studio';
+    const pageDescription = isDigital
+      ? 'Diseño de páginas web, catálogo online, redes sociales y publicidad en Google y Meta Ads para empresas de aberturas de aluminio en Mendoza, San Juan y San Luis.'
+      : 'Software para carpintería de aluminio: calculá presupuestos, descuentos y cortes Módena, A30 y RPT en Mendoza, San Juan y San Luis. ¡1° mes al 50% OFF!';
+    const pageUrl = isDigital
+      ? 'https://www.aristastudio.com.ar/arista-digital'
+      : 'https://www.aristastudio.com.ar/';
 
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) {
-      metaDesc.setAttribute(
-        'content',
-        isDigital
-          ? 'Diseño de páginas web, catálogo online, redes sociales y publicidad en Google y Meta Ads para empresas de aberturas de aluminio en Mendoza, San Juan y San Luis.'
-          : 'Calculá presupuestos, descuentos y cortes de perfiles (Módena, A30, RPT) para tu empresa de aberturas de aluminio en Mendoza, San Juan y San Luis. 1° mes 50% OFF.'
-      );
-    }
+    document.title = pageTitle;
 
-    const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) {
-      canonical.setAttribute(
-        'href',
-        isDigital ? 'https://www.aristastudio.com.ar/arista-digital' : 'https://www.aristastudio.com.ar/'
-      );
-    }
+    const setMeta = (selector: string, attr: string, value: string) => {
+      const el = document.querySelector(selector);
+      if (el) el.setAttribute(attr, value);
+    };
+
+    setMeta('meta[name="description"]', 'content', pageDescription);
+    setMeta('link[rel="canonical"]', 'href', pageUrl);
+    setMeta('meta[property="og:title"]', 'content', pageTitle);
+    setMeta('meta[property="og:description"]', 'content', pageDescription);
+    setMeta('meta[property="og:url"]', 'content', pageUrl);
+    setMeta('meta[name="twitter:title"]', 'content', pageTitle);
+    setMeta('meta[name="twitter:description"]', 'content', pageDescription);
+    setMeta('meta[name="twitter:url"]', 'content', pageUrl);
   }, [activeView]);
 
   const navigateTo = (view: 'software' | 'digital') => {
@@ -98,26 +102,41 @@ const App: React.FC = () => {
       <footer className="bg-slate-950 text-slate-400 py-20 text-center text-sm border-t border-slate-900">
         <div className="max-w-7xl mx-auto px-4">
           <div className="flex flex-col md:flex-row items-center justify-between gap-12 mb-20">
-            <div className="flex items-baseline cursor-pointer" onClick={() => { setActiveView('software'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
+            <a
+              href="/"
+              className="flex items-baseline cursor-pointer"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateTo('software');
+              }}
+            >
               <span className="text-white font-extrabold text-3xl tracking-tighter drop-shadow-[2px_2px_0px_rgba(251,146,60,0.3)]">ARISTA</span>
               <span className="text-arista font-light text-3xl tracking-tighter">ESTUDIO</span>
               <span className="text-arista-muted font-bold text-[11px] tracking-[0.3em] ml-4">ALUM & DIGITAL</span>
-            </div>
+            </a>
             
             <div className="flex flex-wrap justify-center gap-8">
-              <button 
-                onClick={() => navigateTo('software')}
+              <a
+                href="/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateTo('software');
+                }}
                 className="text-[11px] font-bold text-white/60 hover:text-arista uppercase tracking-[0.2em] transition-colors cursor-pointer"
               >
                 Software ALUM
-              </button>
-              <button 
-                onClick={() => navigateTo('digital')}
+              </a>
+              <a
+                href="/arista-digital"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateTo('digital');
+                }}
                 className="text-[11px] font-bold text-arista hover:text-white uppercase tracking-[0.2em] transition-colors cursor-pointer"
               >
                 Arista Digital (Web & Redes)
-              </button>
-              <a href="#precios" onClick={() => navigateTo('software')} className="text-[11px] font-bold text-white/60 hover:text-arista uppercase tracking-[0.2em] transition-colors">Precios</a>
+              </a>
+              <a href="/#precios" onClick={() => navigateTo('software')} className="text-[11px] font-bold text-white/60 hover:text-arista uppercase tracking-[0.2em] transition-colors">Precios</a>
               <button onClick={openDemo} className="text-[11px] font-bold text-white/60 hover:text-arista uppercase tracking-[0.2em] transition-colors cursor-pointer">Contacto</button>
             </div>
           </div>

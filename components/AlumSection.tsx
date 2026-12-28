@@ -53,6 +53,8 @@ const AlumSection: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo }) => {
               src="https://i.imgur.com/stVjJUn.png" 
               alt="Módulo ALUM de Arista Studio para cálculo de descuentos, despiece y optimización de aberturas de aluminio Módena y A30"
               className="w-full h-auto"
+              loading="lazy"
+              decoding="async"
               referrerPolicy="no-referrer"
             />
           </motion.div>

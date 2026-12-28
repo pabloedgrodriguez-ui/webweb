@@ -56,7 +56,7 @@ async function startServer() {
 
       const resend = new Resend(apiKey);
       const isAlum = String(interest).includes('ALUM');
-      const subject = `NUEV LEAD ${isAlum ? '🔥' : '💎'}: ${interest} - ${company || 'Sin Empresa'}`;
+      const subject = `NUEVO LEAD ${isAlum ? '🔥' : '💎'}: ${interest} - ${company || 'Sin Empresa'}`;
 
       const results = await Promise.all(RECIPIENTS.map(async (to) => {
         try {

@@ -77,15 +77,19 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenDemo, activeView, onSelectView })
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center">
           
-          <div 
-            className="flex-shrink-0 flex items-center gap-3 cursor-pointer" 
-            onClick={handleNavToSoftware}
+          <a
+            href="/"
+            className="flex-shrink-0 flex items-center gap-3 cursor-pointer"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNavToSoftware();
+            }}
           >
             <div className="flex items-baseline">
               <span className="text-arista-dark font-extrabold text-2xl tracking-tighter">ARISTA</span>
               <span className="text-arista font-light text-2xl tracking-tighter">ESTUDIO</span>
             </div>
-          </div>
+          </a>
 
           <div className="hidden md:flex items-center space-x-6">
             {navLinks.map((item) => (
@@ -100,8 +104,12 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenDemo, activeView, onSelectView })
             ))}
 
             {/* Prominent Arista Digital Button / Link */}
-            <button
-              onClick={handleNavToDigital}
+            <a
+              href="/arista-digital"
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavToDigital();
+              }}
               className={`relative text-[11px] font-extrabold uppercase tracking-widest transition-all px-3 py-1.5 rounded-lg flex items-center gap-2 cursor-pointer ${
                 activeView === 'digital'
                   ? 'bg-arista text-white shadow-md shadow-arista/20'
@@ -112,7 +120,7 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenDemo, activeView, onSelectView })
               <span className="bg-amber-400 text-slate-950 font-black text-[9px] px-1.5 py-0.2 rounded uppercase">
                 Web & Ads
               </span>
-            </button>
+            </a>
             
             <button 
               onClick={onOpenDemo}
@@ -124,15 +132,20 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenDemo, activeView, onSelectView })
 
           {/* Mobile Menu Toggle */}
           <div className="md:hidden flex items-center gap-2">
-            <button
-              onClick={handleNavToDigital}
+            <a
+              href="/arista-digital"
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavToDigital();
+              }}
               className="bg-arista text-white font-bold text-[10px] uppercase tracking-wider px-2.5 py-1.5 rounded-md"
             >
               Arista Digital
-            </button>
+            </a>
             <button 
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className="text-arista-muted p-2"
+              aria-label={isMobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
             >
               {isMobileMenuOpen ? <X /> : <Menu />}
             </button>
@@ -144,12 +157,16 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenDemo, activeView, onSelectView })
       {isMobileMenuOpen && (
         <div className="md:hidden bg-white border-b border-slate-100 absolute top-full left-0 w-full p-4 shadow-xl">
           <div className="flex flex-col space-y-3">
-            <button
-              onClick={handleNavToSoftware}
+            <a
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavToSoftware();
+              }}
               className={`text-left font-bold uppercase tracking-widest text-xs p-2 ${activeView === 'software' ? 'text-arista' : 'text-slate-600'}`}
             >
               Software Arista ALUM
-            </button>
+            </a>
             
             {navLinks.map((item) => (
               <a 
@@ -162,8 +179,12 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenDemo, activeView, onSelectView })
               </a>
             ))}
 
-            <button
-              onClick={handleNavToDigital}
+            <a
+              href="/arista-digital"
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavToDigital();
+              }}
               className={`text-left font-black uppercase tracking-widest text-xs p-3 rounded-xl flex items-center justify-between ${
                 activeView === 'digital' ? 'bg-arista text-white' : 'bg-slate-900 text-white'
               }`}
@@ -172,7 +193,7 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenDemo, activeView, onSelectView })
               <span className="bg-amber-400 text-slate-950 font-extrabold text-[9px] px-2 py-0.5 rounded">
                 NUEVO
               </span>
-            </button>
+            </a>
 
             <button 
               onClick={onOpenDemo}

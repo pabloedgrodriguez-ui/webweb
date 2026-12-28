@@ -67,13 +67,17 @@ const DigitalFlyerBanner: React.FC<DigitalFlyerBannerProps> = ({ onNavigateToDig
 
               {/* Action Button */}
               <div className="flex flex-wrap items-center gap-4">
-                <button
-                  onClick={onNavigateToDigital}
+                <a
+                  href="/arista-digital"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigateToDigital();
+                  }}
                   className="bg-arista hover:bg-arista/90 text-white font-bold py-4 px-8 rounded-xl transition-all duration-300 text-xs sm:text-sm uppercase tracking-wider flex items-center gap-3 shadow-lg shadow-arista/25 group cursor-pointer"
                 >
                   <span>Conocer Arista Digital</span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </button>
+                </a>
                 <span className="text-xs text-slate-400 font-medium flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                   Asesoramiento gratuito inicial
@@ -108,12 +112,16 @@ const DigitalFlyerBanner: React.FC<DigitalFlyerBannerProps> = ({ onNavigateToDig
                 </div>
               </div>
 
-              <button
-                onClick={onNavigateToDigital}
-                className="w-full py-3 bg-white/10 hover:bg-white/20 text-white text-xs font-bold uppercase tracking-wider rounded-lg transition-colors cursor-pointer"
+              <a
+                href="/arista-digital"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigateToDigital();
+                }}
+                className="block w-full py-3 bg-white/10 hover:bg-white/20 text-white text-xs font-bold uppercase tracking-wider rounded-lg transition-colors cursor-pointer text-center"
               >
                 Ver Planes & Servicios
-              </button>
+              </a>
             </div>
 
           </div>

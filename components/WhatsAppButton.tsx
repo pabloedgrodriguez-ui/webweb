@@ -28,6 +28,7 @@ const WhatsAppButton: React.FC = () => {
             <button 
               onClick={() => setShowTooltip(false)}
               className="absolute top-2 right-2 text-slate-300 hover:text-slate-500"
+              aria-label="Cerrar mensaje"
             >
               <X className="w-3 h-3" />
             </button>
@@ -36,9 +37,10 @@ const WhatsAppButton: React.FC = () => {
       </AnimatePresence>
 
       <motion.a 
-        href="https://wa.me/1234567890" 
+        href="https://wa.me/5492616731446?text=Hola!%20Quiero%20informaci%C3%B3n%20sobre%20Arista%20Studio%20para%20mi%20taller%20de%20aberturas%20de%20aluminio." 
         target="_blank" 
         rel="noopener noreferrer"
+        aria-label="Contactar por WhatsApp con Arista Studio"
         whileHover={{ scale: 1.1, y: -4 }}
         whileTap={{ scale: 0.9 }}
         className="flex items-center justify-center w-16 h-16 bg-arista text-white rounded-full shadow-2xl shadow-arista/40"

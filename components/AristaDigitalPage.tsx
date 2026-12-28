@@ -55,7 +55,7 @@ const AristaDigitalPage: React.FC<AristaDigitalPageProps> = ({ onBackToSoftware,
       ? `Hola! Me interesa información sobre el *${planName}* de Arista Digital.`
       : `Hola! Quiero asesoramiento para crear la Página Web y Redes Sociales de mi carpintería de aluminio.`;
     const encoded = encodeURIComponent(text);
-    window.open(`https://wa.me/5492610000000?text=${encoded}`, '_blank');
+    window.open(`https://wa.me/5492616731446?text=${encoded}`, '_blank');
   };
 
   return (
@@ -68,12 +68,16 @@ const AristaDigitalPage: React.FC<AristaDigitalPageProps> = ({ onBackToSoftware,
             <span className="bg-arista/30 text-arista px-2 py-0.5 rounded font-bold uppercase text-[10px]">Agencia Digital</span>
             <span>Soluciones de Marketing & Web para empresas de aberturas de aluminio y cristal.</span>
           </div>
-          <button 
-            onClick={onBackToSoftware}
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              onBackToSoftware();
+            }}
             className="text-arista hover:underline font-bold flex items-center gap-1 cursor-pointer"
           >
             ← Volver al Software Arista ALUM
-          </button>
+          </a>
         </div>
       </div>
 
@@ -545,12 +549,16 @@ const AristaDigitalPage: React.FC<AristaDigitalPageProps> = ({ onBackToSoftware,
               <MessageSquare className="w-4 h-4" />
               <span>Contactar por WhatsApp</span>
             </button>
-            <button
-              onClick={onBackToSoftware}
+            <a
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                onBackToSoftware();
+              }}
               className="bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold py-4 px-8 rounded-xl text-xs uppercase tracking-wider cursor-pointer"
             >
               Ver Software Arista ALUM
-            </button>
+            </a>
           </div>
         </div>
       </section>
